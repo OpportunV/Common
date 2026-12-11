@@ -48,6 +48,11 @@ public record Range<T> where T : INumber<T>
         return T.Max(Start, other.Start) < T.Min(End, other.End);
     }
 
+    public bool IntersectsOrTouches(Range<T> other)
+    {
+        return T.Max(Start, other.Start) <= T.Min(End, other.End);
+    }
+
     public bool EndsBefore(Range<T> other)
     {
         return End < other.End;
@@ -60,7 +65,7 @@ public record Range<T> where T : INumber<T>
 
     public Range<T> Union(Range<T> other)
     {
-        if (!Intersects(other))
+        if (!IntersectsOrTouches(other))
         {
             throw new ArgumentException("Cannot get a union of two ranges with no intersection.");
         }
